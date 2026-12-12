@@ -1,0 +1,84 @@
+int sum;
+int sum2;
+assign sum = 0;
+assign sum2 = 0;
+
+{
+    int x;
+    int i;
+
+    for (assign i = 1; i < 32; i++) {
+        assign x = i;
+        while (x != 1) {
+            int j;
+            for (assign j = 1; j < 3; j++) {
+                if (x mod 2 = 0) {
+                    assign x = x div 2;
+                } else {
+                    assign x = 3 * x + 1;
+                }
+            }
+            assign sum = sum + 3;
+        }
+    }
+}
+
+{
+    int sum1;
+    int x;
+    int i;
+    assign sum1 = 0;
+
+    for (assign i = 15; i > 1; --i) {
+        assign x = i;
+        while (x != 1) {
+            int j;
+            for (assign j = 1; j < 3; ++j) {
+                if (x mod 2 = 0) {
+                    assign x = x div 2;
+                } else {
+                    assign x = 3 * x + 1;
+                }
+            }
+            assign sum1 = sum1 + 3;
+        }
+    }
+    print sum1;
+}
+
+{
+    int x;
+    int i;
+
+    for (assign i = -24; i < -1; ++i) {
+        assign x = i;
+        while (x != 1) {
+            int j;
+            for (assign j = 1; j < 3; ++j) {
+                if (x mod 2 = 0) {
+                    assign x = |x div 2|;
+                } else {
+                    assign x = |3 * x| + 1;
+                }
+            }
+            assign sum2 = sum2 + 3;
+        }
+    }
+    print sum2;
+}
+
+print sum;
+
+if (sum2 = 423 and not (sum != 888)) {
+    if (sum2 + 465 >= sum and sum <= sum2 + 465) {
+        if (2 ^ 0 < 2 and 2 ^ 1 > 2 or 2 ^ 3 < 8) {
+            print 1;
+        } else {
+            print 2;
+        }
+    } else {
+        print 3;
+    }
+} else {
+    print 4;
+}
