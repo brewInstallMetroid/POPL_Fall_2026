@@ -1,0 +1,10 @@
+print 2 + 3 * 4;
+print true or false and false;
+
+if (true) {
+    if (false) {
+        print 1;
+    }
+} else {
+    print 2;
+}

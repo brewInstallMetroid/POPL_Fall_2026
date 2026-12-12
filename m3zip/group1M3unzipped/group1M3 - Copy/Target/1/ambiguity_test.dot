@@ -1,0 +1,299 @@
+
+digraph "ambiguity_test"
+{
+struct1 [label="prog"]
+struct2 [label="stmtList"]
+struct3 [label="stmtList"]
+struct4 [label="stmtList"]
+struct5 [label="stmt"]
+struct6 [label="printStmt"]
+struct7 [label="print"]
+struct6->struct7
+struct8 [label="expression"]
+struct9 [label="logicalOr"]
+struct10 [label="logicalAnd"]
+struct11 [label="equality"]
+struct12 [label="relational"]
+struct13 [label="expr"]
+struct14 [label="expr"]
+struct15 [label="term"]
+struct16 [label="unary"]
+struct17 [label="exponent"]
+struct18 [label="base"]
+struct19 [label="integer"]
+struct20 [label="2"]
+struct19->struct20
+struct18->struct19
+struct17->struct18
+struct16->struct17
+struct15->struct16
+struct14->struct15
+struct13->struct14
+struct21 [label="+"]
+struct13->struct21
+struct22 [label="term"]
+struct23 [label="term"]
+struct24 [label="unary"]
+struct25 [label="exponent"]
+struct26 [label="base"]
+struct27 [label="integer"]
+struct28 [label="3"]
+struct27->struct28
+struct26->struct27
+struct25->struct26
+struct24->struct25
+struct23->struct24
+struct22->struct23
+struct29 [label="*"]
+struct22->struct29
+struct30 [label="unary"]
+struct31 [label="exponent"]
+struct32 [label="base"]
+struct33 [label="integer"]
+struct34 [label="4"]
+struct33->struct34
+struct32->struct33
+struct31->struct32
+struct30->struct31
+struct22->struct30
+struct13->struct22
+struct12->struct13
+struct11->struct12
+struct10->struct11
+struct9->struct10
+struct8->struct9
+struct6->struct8
+struct35 [label=";"]
+struct6->struct35
+struct5->struct6
+struct4->struct5
+struct3->struct4
+struct36 [label="stmt"]
+struct37 [label="printStmt"]
+struct38 [label="print"]
+struct37->struct38
+struct39 [label="expression"]
+struct40 [label="logicalOr"]
+struct41 [label="logicalOr"]
+struct42 [label="logicalAnd"]
+struct43 [label="equality"]
+struct44 [label="relational"]
+struct45 [label="expr"]
+struct46 [label="term"]
+struct47 [label="unary"]
+struct48 [label="exponent"]
+struct49 [label="base"]
+struct50 [label="true"]
+struct49->struct50
+struct48->struct49
+struct47->struct48
+struct46->struct47
+struct45->struct46
+struct44->struct45
+struct43->struct44
+struct42->struct43
+struct41->struct42
+struct40->struct41
+struct51 [label="or"]
+struct40->struct51
+struct52 [label="logicalAnd"]
+struct53 [label="logicalAnd"]
+struct54 [label="equality"]
+struct55 [label="relational"]
+struct56 [label="expr"]
+struct57 [label="term"]
+struct58 [label="unary"]
+struct59 [label="exponent"]
+struct60 [label="base"]
+struct61 [label="false"]
+struct60->struct61
+struct59->struct60
+struct58->struct59
+struct57->struct58
+struct56->struct57
+struct55->struct56
+struct54->struct55
+struct53->struct54
+struct52->struct53
+struct62 [label="and"]
+struct52->struct62
+struct63 [label="equality"]
+struct64 [label="relational"]
+struct65 [label="expr"]
+struct66 [label="term"]
+struct67 [label="unary"]
+struct68 [label="exponent"]
+struct69 [label="base"]
+struct70 [label="false"]
+struct69->struct70
+struct68->struct69
+struct67->struct68
+struct66->struct67
+struct65->struct66
+struct64->struct65
+struct63->struct64
+struct52->struct63
+struct40->struct52
+struct39->struct40
+struct37->struct39
+struct71 [label=";"]
+struct37->struct71
+struct36->struct37
+struct3->struct36
+struct2->struct3
+struct72 [label="stmt"]
+struct73 [label="ifStmt"]
+struct74 [label="if"]
+struct73->struct74
+struct75 [label="("]
+struct73->struct75
+struct76 [label="expression"]
+struct77 [label="logicalOr"]
+struct78 [label="logicalAnd"]
+struct79 [label="equality"]
+struct80 [label="relational"]
+struct81 [label="expr"]
+struct82 [label="term"]
+struct83 [label="unary"]
+struct84 [label="exponent"]
+struct85 [label="base"]
+struct86 [label="true"]
+struct85->struct86
+struct84->struct85
+struct83->struct84
+struct82->struct83
+struct81->struct82
+struct80->struct81
+struct79->struct80
+struct78->struct79
+struct77->struct78
+struct76->struct77
+struct73->struct76
+struct87 [label=")"]
+struct73->struct87
+struct88 [label="block"]
+struct89 [label="{"]
+struct88->struct89
+struct90 [label="stmtList"]
+struct91 [label="stmt"]
+struct92 [label="ifStmt"]
+struct93 [label="if"]
+struct92->struct93
+struct94 [label="("]
+struct92->struct94
+struct95 [label="expression"]
+struct96 [label="logicalOr"]
+struct97 [label="logicalAnd"]
+struct98 [label="equality"]
+struct99 [label="relational"]
+struct100 [label="expr"]
+struct101 [label="term"]
+struct102 [label="unary"]
+struct103 [label="exponent"]
+struct104 [label="base"]
+struct105 [label="false"]
+struct104->struct105
+struct103->struct104
+struct102->struct103
+struct101->struct102
+struct100->struct101
+struct99->struct100
+struct98->struct99
+struct97->struct98
+struct96->struct97
+struct95->struct96
+struct92->struct95
+struct106 [label=")"]
+struct92->struct106
+struct107 [label="block"]
+struct108 [label="{"]
+struct107->struct108
+struct109 [label="stmtList"]
+struct110 [label="stmt"]
+struct111 [label="printStmt"]
+struct112 [label="print"]
+struct111->struct112
+struct113 [label="expression"]
+struct114 [label="logicalOr"]
+struct115 [label="logicalAnd"]
+struct116 [label="equality"]
+struct117 [label="relational"]
+struct118 [label="expr"]
+struct119 [label="term"]
+struct120 [label="unary"]
+struct121 [label="exponent"]
+struct122 [label="base"]
+struct123 [label="integer"]
+struct124 [label="1"]
+struct123->struct124
+struct122->struct123
+struct121->struct122
+struct120->struct121
+struct119->struct120
+struct118->struct119
+struct117->struct118
+struct116->struct117
+struct115->struct116
+struct114->struct115
+struct113->struct114
+struct111->struct113
+struct125 [label=";"]
+struct111->struct125
+struct110->struct111
+struct109->struct110
+struct107->struct109
+struct126 [label="}"]
+struct107->struct126
+struct92->struct107
+struct91->struct92
+struct90->struct91
+struct88->struct90
+struct127 [label="}"]
+struct88->struct127
+struct73->struct88
+struct128 [label="else"]
+struct73->struct128
+struct129 [label="block"]
+struct130 [label="{"]
+struct129->struct130
+struct131 [label="stmtList"]
+struct132 [label="stmt"]
+struct133 [label="printStmt"]
+struct134 [label="print"]
+struct133->struct134
+struct135 [label="expression"]
+struct136 [label="logicalOr"]
+struct137 [label="logicalAnd"]
+struct138 [label="equality"]
+struct139 [label="relational"]
+struct140 [label="expr"]
+struct141 [label="term"]
+struct142 [label="unary"]
+struct143 [label="exponent"]
+struct144 [label="base"]
+struct145 [label="integer"]
+struct146 [label="2"]
+struct145->struct146
+struct144->struct145
+struct143->struct144
+struct142->struct143
+struct141->struct142
+struct140->struct141
+struct139->struct140
+struct138->struct139
+struct137->struct138
+struct136->struct137
+struct135->struct136
+struct133->struct135
+struct147 [label=";"]
+struct133->struct147
+struct132->struct133
+struct131->struct132
+struct129->struct131
+struct148 [label="}"]
+struct129->struct148
+struct73->struct129
+struct72->struct73
+struct2->struct72
+struct1->struct2
+}

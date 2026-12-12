@@ -1,0 +1,94 @@
+USE_LR_PARSER
+
+prog
+
+<prog> ::= <stmtList> .
+
+
+
+<stmtList> ::= <stmtList> <stmt>
+             | <stmt> .
+
+<stmt> ::= <declaration>
+         | <assignment>
+         | <printStmt>
+         | <incDecStmt>
+         | <block>
+         | <ifStmt>
+         | <whileStmt>
+         | <forStmt> .
+
+
+<declaration> ::= "int" "id" ";"
+                | "bool" "id" ";" .
+
+<assignment> ::= "assign" "id" "=" <expression> ";" .
+
+<printStmt> ::= "print" <expression> ";" .
+
+<incDecStmt> ::= <decoratedId> ";" .
+
+<expression> ::= <logicalOr> .
+
+<logicalOr> ::= <logicalOr> "or" <logicalAnd>
+              | <logicalAnd> .
+
+<logicalAnd> ::= <logicalAnd> "and" <equality>
+               | <equality> .
+
+<equality> ::= <equality> "=" <relational>
+             | <equality> "!=" <relational>
+             | <relational> .
+
+<relational> ::= <relational> "<" <expr>
+               | <relational> ">" <expr>
+               | <relational> "<=" <expr>
+               | <relational> ">=" <expr>
+               | <expr> .
+
+<expr> ::= <expr> "+" <term>
+         | <expr> "-" <term>
+         | <term> .
+
+<term> ::= <term> "*" <unary>
+         | <term> "div" <unary>
+         | <term> "mod" <unary>
+         | <unary> .
+
+<unary> ::= "-" <unary>
+          | "not" <unary>
+          | <exponent> .
+
+<exponent> ::= <base> "^" <exponent>
+             | <base> .
+
+<base> ::= "(" <expression> ")"
+         | "|" <expression> "|"
+         | "id"
+         | <decoratedId>
+         | "integer"
+         | "true"
+         | "false" .
+
+<decoratedId> ::= "++" "id"
+                | "--" "id"
+                | "id" "++"
+                | "id" "--" .
+
+
+
+<block> ::= "{" <stmtList> "}"
+          | "{" "}" .
+
+
+<ifStmt> ::= "if" "(" <expression> ")" <block>
+           | "if" "(" <expression> ")" <block>
+             "else" <block> .
+
+<whileStmt> ::= "while" "(" <expression> ")" <block> .
+
+<forStmt> ::= "for" "(" <forInit> ";"
+              <expression> ";"
+              <decoratedId> ")" <block> .
+
+<forInit> ::= "assign" "id" "=" <expression> .
