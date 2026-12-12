@@ -81,8 +81,80 @@ end (* struct *)
 
 
 
+(*==================================================================*)
+(*CONTROL FLOW.*)
+(* This section must be uncommented and implemented to base logic once base logic is done.
+
+(* Increment and decrement. Returns (value of the expression, new model).*)
+fun bump(idTree, delta, m) = (*bump() is a helper so that I don't repeat myself below. delta is how the id is changing (either 1 or ~1)*)
+    let val name = getLeaf(idTree)
+        val old  = toInt(fetch(name, m))
+    in  (old, old + delta, update(name, Integer(old + delta), m))
+    end
+
+fun incDec( itree(inode("decoratedId",_), [ itree(inode("++",_), []), id ]), m) =
+        let val (_, new, m1) = bump(id, 1, m) in (Integer new, m1) end
+  | incDec( itree(inode("decoratedId",_), [ itree(inode("--",_), []), id ]), m) =
+        let val (_, new, m1) = bump(id, ~1, m) in (Integer new, m1) end
+  | incDec( itree(inode("decoratedId",_), [ id, itree(inode("++",_), []) ]), m) =
+        let val (old, _, m1) = bump(id, 1, m) in (Integer old, m1) end
+  | incDec( itree(inode("decoratedId",_), [ id, itree(inode("--",_), []) ]), m) =
+        let val (old, _, m1) = bump(id, ~1, m) in (Integer old, m1) end
+  | incDec _ = raise Fail("error in Semantics.incDec")
 
 
+(* if, while, for, block, etc.  WILL NEED TO GO IN STATEMENT FUN, so commented
+* out for now *)
 
+(*ifelsecomment  (* ---------- increment / decrement used as a statement ---------- *)
+  | M( itree(inode("incDecStmt",_), [ decoratedId, _ ]), m) = #2 (incDec(decoratedId, m))
+
+  (* ---------- block: locals are discarded on exit, outer updates are kept ---------- *)
+  | M( itree(inode("block",_), [ _, stmtList, _ ]), m as (env0, a0, _)) =
+        let val (_, _, s1) = M(stmtList, m)
+        in  (env0, a0, List.filter (fn (l,_) => l < a0) s1) end
+  | M( itree(inode("block",_), [ _, _ ]), m) = m
+
+  (* ---------- if ---------- *)
+  | M( itree(inode("ifStmt",_), [ _, _, condition, _, thenBlock ]), m) =
+        let val (v, m1) = E(condition, m)
+        in  if toBool v then M(thenBlock, m1) else m1 end
+
+  (* ---------- if / else ---------- *)
+  | M( itree(inode("ifStmt",_), [ _, _, condition, _, thenBlock, _, elseBlock ]), m) =
+        let val (v, m1) = E(condition, m)
+        in  if toBool v then M(thenBlock, m1) else M(elseBlock, m1) end
+
+  (* ---------- while ---------- *)
+  | M( itree(inode("whileStmt",_), [ _, _, condition, _, body ]), m) =
+        whileLoop(condition, body, m)
+
+  (* ---------- for: initialize once, then test, body, step ---------- *)
+  | M( itree(inode("forStmt",_), [ _, _, forInit, _, condition, _, step, _, body ]), m) =
+        forLoop(condition, step, body, M(forInit, m))
+
+  | M( itree(inode("forInit",_), [ _, id, _, expression ]), m) =
+        let val (v, m1) = E(expression, m)
+        in  update(getLeaf(id), v, m1) end
+
+  | M( itree(inode(x_root,_), _), _) = raise General.Fail("\n\nIn M root = " ^ x_root ^ "\n\n")
+  | M _ = raise Fail("error in Semantics.M - this should never occur")
+
+and whileLoop(condition, body, m) =
+    let val (v, m1) = E(condition, m)
+    in  if toBool v then whileLoop(condition, body, M(body, m1)) else m1 end
+
+and forLoop(condition, step, body, m) =
+    let val (v, m1) = E(condition, m)
+    in  if toBool v then
+            let val m2      = M(body, m1)
+                val (_, m3) = incDec(step, m2)
+            in  forLoop(condition, step, body, m3) end
+        else m1
+    end
+    ifelsecomment*)
+
+*)
+(*==================================================================*)
 
 
