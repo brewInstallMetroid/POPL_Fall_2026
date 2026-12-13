@@ -2,14 +2,11 @@
 structure Semantics =
 struct
 
-
-(* This makes contents of the Model structure directly accessible (i.e., the prefix "Model." is not needed. *)            
 open Model; 
-            
-(* This makes the internal representation of parse trees directly accessible. *)            
 open CONCRETE_REPRESENTATION;
 
-(* The following tree structure, defined in the CONCERETE_REPRESENTATION structure, is used in the TL System:
+(* Notes copied from M3:
+* The following tree structure, defined in the CONCERETE_REPRESENTATION structure, is used in the TL System:
 
     datatype NODE_INFO = info of { id : IntInf.int, line : int * int , column : int * int, label : string };
 	datatype INODE = inode of string * NODE_INFO
@@ -61,58 +58,46 @@ open CONCRETE_REPRESENTATION;
             (1) the root is "stmtList"
             (2) the root has three children
             (3) the second child is a semi-colon   
-*)
-
-fun M(  itree(inode("prog",_), 
-                [ 
-                    stmt_list
-                ] 
-             ), 
-        m
-    ) = m
-        
-  | M(  itree(inode(x_root,_), children),_) = raise General.Fail("\n\nIn M root = " ^ x_root ^ "\n\n")
-  
-  | M _ = raise Fail("error in Semantics.M - this should never occur")
+end notes copied from M3 *)
 
 (* =========================================================================================================== *)
-end (* struct *)
+(* Expressions. E returns (value, model) because ++ and -- can change the store.                               *)
 (* =========================================================================================================== *)
+(* code from Cale here. *)
 
 
+(* =========================================================================================================== *)
+(* Statements (M - a lot of this will be broken until Expressions are implemented)*)
+(* =========================================================================================================== *)
+(* may need some edits from Cale here! *)
+fun M( itree(inode("prog",_), [ stmtList ]), m) = M(stmtList, m)
 
-(*==================================================================*)
-(*CONTROL FLOW.*)
-(* This section must be uncommented and implemented to base logic once base logic is done.
+  | M( itree(inode("stmtList",_), [ stmtList, stmt ]), m) = M(stmt, M(stmtList, m))
+  | M( itree(inode("stmtList",_), [ stmt ]), m) = M(stmt, m)
+  | M( itree(inode("stmt",_), [ s ]), m) = M(s, m)
 
-(* Increment and decrement. Returns (value of the expression, new model).*)
-fun bump(idTree, delta, m) = (*bump() is a helper so that I don't repeat myself below. delta is how the id is changing (either 1 or ~1)*)
-    let val name = getLeaf(idTree)
-        val old  = toInt(fetch(name, m))
-    in  (old, old + delta, update(name, Integer(old + delta), m))
-    end
+  | M( itree(inode("declaration",_), [ itree(inode(t,_), []), id, _ ]), m) =
+        updateEnv(getLeaf(id), if t = "int" then INT else BOOL, m)
 
-fun incDec( itree(inode("decoratedId",_), [ itree(inode("++",_), []), id ]), m) =
-        let val (_, new, m1) = bump(id, 1, m) in (Integer new, m1) end
-  | incDec( itree(inode("decoratedId",_), [ itree(inode("--",_), []), id ]), m) =
-        let val (_, new, m1) = bump(id, ~1, m) in (Integer new, m1) end
-  | incDec( itree(inode("decoratedId",_), [ id, itree(inode("++",_), []) ]), m) =
-        let val (old, _, m1) = bump(id, 1, m) in (Integer old, m1) end
-  | incDec( itree(inode("decoratedId",_), [ id, itree(inode("--",_), []) ]), m) =
-        let val (old, _, m1) = bump(id, ~1, m) in (Integer old, m1) end
-  | incDec _ = raise Fail("error in Semantics.incDec")
+  | M( itree(inode("assignment",_), [ _, id, _, expression, _ ]), m) =
+        let val (v, m1) = E(expression, m)
+        in  update(getLeaf(id), v, m1) end
 
+  | M( itree(inode("printStmt",_), [ _, expression, _ ]), m) =
+        let val (v, m1) = E(expression, m)
+        in  print((case v of
+                       Integer i => Int.toString i
+                     | Boolean b => Bool.toString b) ^ "\n");
+            m1
+        end
 
-(* if, while, for, block, etc.  WILL NEED TO GO IN STATEMENT FUN, so commented
-* out for now *)
-
-(*ifelsecomment  (* ---------- increment / decrement used as a statement ---------- *)
+  (* CONTROL FLOW. (Chris) *)
+  (* ---------- increment / decrement used as a statement ---------- *)
   | M( itree(inode("incDecStmt",_), [ decoratedId, _ ]), m) = #2 (incDec(decoratedId, m))
 
-  (* ---------- block: locals are discarded on exit, outer updates are kept ---------- *)
-  | M( itree(inode("block",_), [ _, stmtList, _ ]), m as (env0, a0, _)) =
-        let val (_, _, s1) = M(stmtList, m)
-        in  (env0, a0, List.filter (fn (l,_) => l < a0) s1) end
+  (* ---------- block: inner names go out of scope on exit, outer updates are kept ---------- *)
+  | M( itree(inode("block",_), [ _, stmtList, _ ]), m as (env0, _, _)) =
+        restoreEnv(env0, M(stmtList, m))
   | M( itree(inode("block",_), [ _, _ ]), m) = m
 
   (* ---------- if ---------- *)
@@ -137,8 +122,10 @@ fun incDec( itree(inode("decoratedId",_), [ itree(inode("++",_), []), id ]), m) 
         let val (v, m1) = E(expression, m)
         in  update(getLeaf(id), v, m1) end
 
+  (*existing error checking*)
   | M( itree(inode(x_root,_), _), _) = raise General.Fail("\n\nIn M root = " ^ x_root ^ "\n\n")
   | M _ = raise Fail("error in Semantics.M - this should never occur")
+  (*end existing error checking*)
 
 and whileLoop(condition, body, m) =
     let val (v, m1) = E(condition, m)
@@ -152,9 +139,7 @@ and forLoop(condition, step, body, m) =
             in  forLoop(condition, step, body, m3) end
         else m1
     end
-    ifelsecomment*)
+  (* END CONTROL FLOW. *)
 
-*)
-(*==================================================================*)
-
-
+end (* struct *)
+(* =========================================================================================================== *)
